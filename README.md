@@ -14,6 +14,10 @@ Aligned byte-for-byte with live Edgenet (`apfitzge/agave` `pq_tx_sdk_integration
 | `demo/` & `demo/site/` | Standalone Browser Workbench | Zero-backend HTML/CSS/JS bundle ready to deploy on `pq.vardek.xyz`: live browser ML-DSA-44 keygen, off-curve ATA check, SIWS-PQ sign/verify + tamper test, and TxV2 wire byte inspector. |
 | `UPSTREAM-PR-SPECS.md` | Upstream PR Proposals | Exact minimal file-by-file diffs for `anza-xyz/wallet-standard`, `phantom/sign-in-with-solana`, and `solana-foundation/anchor`. |
 
+## CLAWD PQ integration review
+
+[Review packet](docs/CLAWD-PQ-INTEGRATION-REVIEW.md): pinned Bunker Mode references, the separate CLAWD mainnet registry, and an opt-in offline record inspector. This is for independent review, not a completed audit, signing feature, or custody integration.
+
 ## SIMD-0759 Wire Format Summary
 
 - **V2 Message Prefix:** `0x82` (`MESSAGE_VERSION_PREFIX | 2`).
