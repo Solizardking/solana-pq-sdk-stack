@@ -1,0 +1,3 @@
+f6bc6165efa1ae313d32b695662cdcca6a3e86037d28eb9b7de6f0d6afcbf889  pnpm-lock.yaml
+bb6ef1bcabc7765863a2adc7d21d74f77c9bab773b8bbd8c9f693c95636bfd3b  packages/wallet-standard-pq/src/registryReview.ts
+c06150c15fb17a1178ce873b9ba1112226f963168d588218e7027ad02312c5cc  packages/wallet-standard-pq/test/registry-review.test.ts

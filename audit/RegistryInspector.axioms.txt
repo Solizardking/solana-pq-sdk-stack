@@ -1,0 +1,3 @@
+'RegistryInspector.accepted_metadata' depends on axioms: [propext]
+'RegistryInspector.rejects_wrong_authority' depends on axioms: [propext]
+'RegistryInspector.never_authorizes' does not depend on any axioms
