@@ -8,6 +8,10 @@
     ".": {
       "types": "./src/index.ts",
       "import": "./src/index.ts"
+    },
+    "./registry-review": {
+      "types": "./src/registryReview.ts",
+      "import": "./src/registryReview.ts"
     }
   },
   "dependencies": {
