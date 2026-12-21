@@ -1,0 +1,36 @@
+name: SDK audit replay
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Download the pinned Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' -fsSL --retry 2 --max-time 300 https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          printf '%s  %s\n' 2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb "$RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          mkdir "$RUNNER_TEMP/lean"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+      - name: Check review inputs and Lean model
+        run: LEAN_BIN="$RUNNER_TEMP/lean/bin/lean" bash audit/verify-sdk.sh
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.16.0'
+      - name: Run locked SDK conformance and build
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm exec --yes --package=pnpm@10.12.1 -- pnpm install --frozen-lockfile --ignore-scripts
+          npm exec --yes --package=pnpm@10.12.1 -- pnpm exec vitest run packages/wallet-standard-pq/test/registry-review.test.ts
+          npm exec --yes --package=pnpm@10.12.1 -- pnpm typecheck
+          npm exec --yes --package=pnpm@10.12.1 -- pnpm test
+          npm exec --yes --package=pnpm@10.12.1 -- pnpm demo:build
